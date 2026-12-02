@@ -5,9 +5,11 @@
 
     <ul>
         <% categories.forEach(category => { %>
-            <li>
+        <li>
+            <a href="/category/<%= category.category_id %>">
                 <%= category.name %>
-            </li>
+            </a>
+        </li>
         <% }) %>
     </ul>
 </main>

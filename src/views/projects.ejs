@@ -1,17 +1,42 @@
 <%- include("partials/header") %>
 
 <main>
-    <h1><%= title %></h1>
+  <h1><%= project.name %></h1>
 
-    <ul>
-        <% projects.forEach(project => { %>
-            <li>
-                <strong><%= project.name %></strong>
+  <p>
+    <strong>Description:</strong>
+    <%= project.description %>
+  </p>
 
-                <p><%= project.description %></p>
-            </li>
-        <% }) %>
-    </ul>
+  <p>
+    <strong>Date:</strong>
+    <%= project.project_date %>
+  </p>
+
+  <p>
+    <strong>Location:</strong>
+    <%= project.location %>
+  </p>
+
+  <p>
+    <strong>Organization:</strong>
+
+    <a href="/organization/<%= project.organization_id %>">
+      <%= project.organization_name %>
+    </a>
+  </p>
+
+<h3>Categories</h3>
+
+  <ul>
+    <% categories.forEach(category => { %>
+      <li>
+        <a href="/category/<%= category.category_id %>">
+          <%= category.name %>
+        </a>
+      </li>
+    <% }) %>
+  </ul>
 </main>
 
 <%- include("partials/footer") %>
