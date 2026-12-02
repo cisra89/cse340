@@ -1,10 +1,9 @@
 import express from 'express';
 import { fileURLToPath } from 'url';
 import path from 'path';
+
 import { testConnection } from "./src/models/db.js";
-import { getAllOrganizations } from './src/models/organizations.js';
-import { getAllCategories } from "./src/models/categories.js";
-import { getAllProjects } from "./src/models/projects.js";
+import router from "./src/routes.js";
 
 // Define the application environment
 const NODE_ENV = process.env.NODE_ENV?.toLowerCase() || 'production';
@@ -17,9 +16,7 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
-/*
- * Configure Express middleware
- */
+
 
 // Configure EJS
 app.set('view engine', 'ejs');
@@ -42,89 +39,58 @@ app.use((req, res, next) => {
   next();
 });
 
-/*
- * Routes
- */
 
-app.get('/', (req, res) => {
-  res.render('home', {
-    title: 'Home'
-  });
-});
-
-app.get("/organizations", async (req, res) => {
-  const organizations = await getAllOrganizations();
-
-  const title = "Our Partner Organizations";
-
-  res.render("organizations", {
-    title,
-    organizations
-  });
-});
-
-app.get("/projects", async (req, res) => {
-  const projects = await getAllProjects();
-
-  const title = "Upcoming Service Projects";
-
-  res.render("projects", {
-    title,
-    projects
-  });
-});
-
-app.get("/categories", async (req, res) => {
-  const categories = await getAllCategories();
-
-  const title = "Service Project Categories";
-
-  res.render("categories", {
-    title,
-    categories
-  });
-});
+app.use(router);
 
 // Test route for 500 errors
 app.get('/test-error', (req, res, next) => {
-  const err = new Error('This is a test error')
-  err.status = 500
+  const err = new Error('This is a test error');
+  err.status = 500;
 
-  next(err)
-})
+  next(err);
+});
 
 // Catch-all route for 404 errors
 app.use((req, res, next) => {
-  const err = new Error('Page Not Found')
-  err.status = 404
+  const err = new Error('Page Not Found');
+  err.status = 404;
 
-  next(err)
-})
+  next(err);
+});
 
 // Global error handler
 app.use((err, req, res, next) => {
-  console.error('Error occurred:', err.message)
-  console.error('Stack trace:', err.stack)
+  console.error('Error occurred:', err.message);
+  console.error('Stack trace:', err.stack);
 
-  const status = err.status || 500
+  const status = err.status || 500;
 
-  const template = status === 404 ? '404' : '500'
+  const template = status === 404
+    ? '404'
+    : '500';
 
   const context = {
-    title: status === 404 ? 'Page Not Found' : 'Server Error',
+    title: status === 404
+      ? 'Page Not Found'
+      : 'Server Error',
     error: err.message,
     stack: err.stack
-  }
+  };
 
-  res.status(status).render(`errors/${template}`, context)
-})
+  res.status(status).render(`errors/${template}`, context);
+});
 
 app.listen(PORT, async () => {
   try {
     await testConnection();
+
     console.log(`Server is running at http://127.0.0.1:${PORT}`);
     console.log(`Environment: ${NODE_ENV}`);
+
   } catch (error) {
-    console.error("Error connecting to the database:", error);
+    console.error(
+      "Error connecting to the database:",
+      error
+    );
   }
 });
