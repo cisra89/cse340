@@ -37,21 +37,21 @@ const showOrganizationDetailsPage = async (req, res) => {
   })
 }
 
-const showNewOrganizationForm = async (req, res) => {
-  const title = "Add New Organization"
+  const showNewOrganizationForm = async (req, res) => {
+    const title = "Add New Organization"
 
-  res.render("new-organization", { title })
-}
+    res.render("new-organization", { title })
+  }
 
-const processNewOrganizationForm = async (
-  req,
-  res
-) => {
-  const {
-    name,
-    description,
-    contactEmail
-  } = req.body
+  const processNewOrganizationForm = async (
+    req,
+    res
+  ) => {
+    const {
+      name,
+      description,
+      contactEmail
+    } = req.body
 
   const logoFilename =
     "placeholder-logo.png"
@@ -63,6 +63,11 @@ const processNewOrganizationForm = async (
       contactEmail,
       logoFilename
     )
+
+  req.flash(
+    "success",
+    "Organization added successfully!"
+  )
 
   res.redirect(
     `/organization/${organizationId}`
